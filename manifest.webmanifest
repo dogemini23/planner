@@ -1,0 +1,17 @@
+{
+  "name": "플래너 (Planner)",
+  "short_name": "플래너",
+  "description": "주간 학습 스케줄 · 일기 · 루틴 · 집중 타이머를 한 화면에 담은 파스텔 플래너",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7fafc",
+  "theme_color": "#f7fafc",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
