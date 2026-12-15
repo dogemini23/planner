@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" id="themeColorMeta" content="#f7fafc">
+  <meta name="theme-color" id="themeColorMeta" content="#f8fafc">
   <title>플래너 (Planner)</title>
   <meta name="description" content="주간 학습 스케줄 + 일기 + 루틴 + 집중 타이머를 한 화면에 담은 파스텔 플래너">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -30,76 +30,87 @@
     :root {
       color-scheme: light;
 
-      --bg-color: #f7fafc;
+      /* 바탕은 맑은 흰색, 글자는 짙은 슬레이트로 또렷하게 */
+      --bg-color: #f8fafc;
       --card-bg: #ffffff;
-      --card-border: #e2e8f0;
-      --divider: #edf2f7;
-      --text-main: #2d3748;
-      --text-sub: #718096;
-      --h1-color: #1a202c;
-      --day-title: #2b6cb0;
-      --chip-bg: rgba(0,0,0,0.04);
-      --chip-border: rgba(0,0,0,0.06);
-      --badge-bg: rgba(0,0,0,0.06);
-      --edit-bg: #edf2f7; --edit-text: #4a5568; --edit-hover: #e2e8f0;
-      --del-bg: #fff5f5; --del-text: #e53e3e; --del-border: #fed7d7; --del-hover: #fed7d7;
-      --form-bg: #f8fafc; --form-border: #e2e8f0;
-      --input-bg: #ffffff; --input-border: #cbd5e0; --input-text: #2d3748;
-      --add-border: #cbd5e0; --add-text: #718096; --add-hover-bg: #f8fafc;
-      --accent: #3182ce; --accent-hover: #2b6cb0; --accent-soft: rgba(49,130,206,0.14);
-      --ok: #38a169; --check-border: #a0aec0;
-      --warn-text: #c05621; --warn-bg: #fffaf0; --warn-border: #fbd38d;
-      --shadow: 0 4px 20px rgba(0,0,0,0.03);
-      --drag-shadow: 0 14px 30px rgba(0,0,0,0.16);
-      --overlay: rgba(26,32,44,0.45);
-      --toast-bg: #2d3748; --toast-text: #ffffff; --toast-action: #90cdf4;
+      --card-border: #dbe3ee;
+      --divider: #e6ecf5;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --h1-color: #0b1220;
+      --day-title: #1d4ed8;
+      --chip-bg: #eef3fa;
+      --chip-border: #d5dfec;
+      --badge-bg: #e2e8f2;
+      --edit-bg: #e7eefb; --edit-text: #1d4ed8; --edit-hover: #d8e6fb;
+      --del-bg: #fff1f2; --del-text: #be123c; --del-border: #fecdd3; --del-hover: #ffe4e6;
+      --form-bg: #f1f6fd; --form-border: #dbe3ee;
+      --input-bg: #ffffff; --input-border: #c2cfe2; --input-text: #0f172a;
+      --add-border: #b9c8dd; --add-text: #475569; --add-hover-bg: #eef4fc;
+      --accent: #1d4ed8; --accent-hover: #1e40af; --accent-soft: rgba(37,99,235,0.10);
+      --accent-solid: #2563eb; --accent-solid-hover: #1d4ed8;
+      --ok: #16a34a; --check-border: #8fa3bd;
+      --warn-text: #b45309; --warn-bg: #fffbeb; --warn-border: #fbbf24;
+      --shadow: 0 2px 14px rgba(15,23,42,0.06);
+      --drag-shadow: 0 14px 34px rgba(15,23,42,0.20);
+      --overlay: rgba(15,23,42,0.45);
+      --toast-bg: #0f172a; --toast-text: #ffffff; --toast-action: #93c5fd;
+      --cancel-bg: #64748b; --cancel-hover: #475569;
 
-      /* 카테고리별 파스텔 컬러 셋 */
-      --cat-none-bg: #ffffff;     --cat-none-border: #e2e8f0;     /* none: 모노톤 */
-      --cat-academy-bg: #ebf8ff;  --cat-academy-border: #bee3f8;  /* 학원: 아쿠아 블루 */
-      --cat-study-bg: #f0fff4;    --cat-study-border: #c6f6d5;    /* 자습: 민트 그리너리 */
-      --cat-homework-bg: #faf5ff; --cat-homework-border: #e9d8fd; /* 과제: 라벤더 바이올렛 */
-      --cat-rest-bg: #fffaf0;     --cat-rest-border: #feebc8;     /* 휴식/기상: 워밀리 코랄 */
-      --cat-important-bg: #fff5f5;--cat-important-border: #feb2b2;/* ★ 핵심: 로즈 핑크 */
+      /* 카테고리별 파스텔 컬러 셋 — 채도를 올려 카드끼리 확실히 구분 */
+      --cat-none-bg: #ffffff;     --cat-none-border: #cfdaea;     /* none: 화이트 */
+      --cat-academy-bg: #dff2fe;  --cat-academy-border: #6fc3f5;  /* 학원: 스카이 블루 */
+      --cat-study-bg: #d9fbe5;    --cat-study-border: #5ed99b;    /* 자습: 민트 그린 */
+      --cat-homework-bg: #f1e6ff; --cat-homework-border: #bba1fb; /* 과제: 라벤더 바이올렛 */
+      --cat-rest-bg: #ffeddb;     --cat-rest-border: #fbab5c;     /* 휴식/기상: 코랄 오렌지 */
+      --cat-important-bg: #ffe0e6;--cat-important-border: #fb7185;/* ★ 핵심: 로즈 핑크 */
 
       /* 통계 그래프용 진한 색 */
-      --solid-none: #a0aec0; --solid-academy: #4299e1; --solid-study: #48bb78; --solid-homework: #9f7aea; --solid-rest: #ed8936;
-      --sj-kor: #d53f8c; --sj-math: #3182ce; --sj-eng: #2c7a7b; --sj-soc: #c05621; --sj-sci: #2f855a; --sj-hist: #805ad5;
+      --solid-none: #94a3b8; --solid-academy: #0ea5e9; --solid-study: #22c55e; --solid-homework: #8b5cf6; --solid-rest: #f97316;
+      --sj-kor: #db2777; --sj-math: #2563eb; --sj-eng: #0f766e; --sj-soc: #c2410c; --sj-sci: #15803d; --sj-hist: #7c3aed;
     }
 
     :root[data-theme="dark"] {
       color-scheme: dark;
 
-      --bg-color: #0f131c;
-      --card-bg: #1a2030;
-      --card-border: #2a3348;
-      --divider: #2a3348;
-      --text-main: #e8edf6;
-      --text-sub: #9aa7bd;
-      --h1-color: #f3f6fb;
-      --day-title: #7cb7f5;
-      --chip-bg: rgba(255,255,255,0.09);
-      --chip-border: rgba(255,255,255,0.10);
-      --badge-bg: rgba(255,255,255,0.12);
-      --edit-bg: #2a3348; --edit-text: #cbd5e6; --edit-hover: #36415a;
-      --del-bg: #3a1e24; --del-text: #ff9a9a; --del-border: #5c2a33; --del-hover: #4c262d;
-      --form-bg: #141a27; --form-border: #2a3348;
-      --input-bg: #1f273a; --input-border: #3a4664; --input-text: #e8edf6;
-      --add-border: #3a4664; --add-text: #9aa7bd; --add-hover-bg: #1f273a;
-      --accent: #4299e1; --accent-hover: #3182ce; --accent-soft: rgba(66,153,225,0.22);
-      --ok: #48bb78; --check-border: #6b7a96;
-      --warn-text: #f6ad55; --warn-bg: #3a2a16; --warn-border: #7b5220;
-      --shadow: 0 4px 20px rgba(0,0,0,0.3);
-      --drag-shadow: 0 14px 30px rgba(0,0,0,0.5);
-      --overlay: rgba(0,0,0,0.6);
-      --toast-bg: #e8edf6; --toast-text: #1a202c; --toast-action: #2b6cb0;
+      /* 탁한 남색 대신 깔끔한 다크 슬레이트, 카드는 한 단계 밝게 */
+      --bg-color: #151a24;
+      --card-bg: #242c3d;
+      --card-border: #3a4761;
+      --divider: #35415a;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --h1-color: #ffffff;
+      --day-title: #93c5fd;
+      --chip-bg: rgba(9,14,24,0.38);
+      --chip-border: rgba(255,255,255,0.26);
+      --badge-bg: rgba(9,14,24,0.40);
+      --edit-bg: #3a4761; --edit-text: #e8edf7; --edit-hover: #4c5b7a;
+      --del-bg: rgba(190,18,60,0.50); --del-text: #ffe4e6; --del-border: rgba(251,113,133,0.60); --del-hover: rgba(190,18,60,0.70);
+      --form-bg: #1b2231; --form-border: #3a4761;
+      --input-bg: #2b3548; --input-border: #5a6a8f; --input-text: #f8fafc;
+      --add-border: #5a6a8f; --add-text: #cbd5e1; --add-hover-bg: #2b3548;
+      --accent: #60a5fa; --accent-hover: #3b82f6; --accent-soft: rgba(96,165,250,0.22);
+      --accent-solid: #2563eb; --accent-solid-hover: #1d4ed8;
+      --ok: #4ade80; --check-border: #9dafcb;
+      --warn-text: #fcd34d; --warn-bg: rgba(251,191,36,0.16); --warn-border: rgba(251,191,36,0.50);
+      --shadow: 0 6px 22px rgba(0,0,0,0.35);
+      --drag-shadow: 0 16px 34px rgba(0,0,0,0.60);
+      --overlay: rgba(2,6,23,0.72);
+      --toast-bg: #f8fafc; --toast-text: #0f172a; --toast-action: #1d4ed8;
+      --cancel-bg: #4a5875; --cancel-hover: #5b6b8c;
 
-      --cat-none-bg: #1f273a;     --cat-none-border: #37425c;
-      --cat-academy-bg: #17304d;  --cat-academy-border: #2f5f96;
-      --cat-study-bg: #163a29;    --cat-study-border: #2f7a52;
-      --cat-homework-bg: #2a2049; --cat-homework-border: #6a55b0;
-      --cat-rest-bg: #43301a;     --cat-rest-border: #9a6a2c;
-      --cat-important-bg: #47212a;--cat-important-border: #c45a63;
+      /* 카테고리 카드: 칙칙한 갈색·남색 대신 선명한 색을 얹어 구분 */
+      --cat-none-bg: #2c3547;                     --cat-none-border: #5a6a8f;
+      --cat-academy-bg: rgba(56,189,248,0.40);    --cat-academy-border: #38bdf8;
+      --cat-study-bg: rgba(74,222,128,0.38);      --cat-study-border: #4ade80;
+      --cat-homework-bg: rgba(167,139,250,0.40);  --cat-homework-border: #a78bfa;
+      --cat-rest-bg: rgba(251,146,60,0.42);       --cat-rest-border: #fb923c;
+      --cat-important-bg: rgba(251,113,133,0.42); --cat-important-border: #fb7185;
+
+      /* 통계·과목 색도 다크 배경에서 또렷하게 */
+      --solid-none: #94a3b8; --solid-academy: #38bdf8; --solid-study: #4ade80; --solid-homework: #a78bfa; --solid-rest: #fb923c;
+      --sj-kor: #f472b6; --sj-math: #60a5fa; --sj-eng: #2dd4bf; --sj-soc: #fb923c; --sj-sci: #4ade80; --sj-hist: #a78bfa;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Roboto, sans-serif; }
@@ -143,6 +154,13 @@
     }
     .pill:hover { border-color: var(--accent); color: var(--accent); }
     .pill:active { transform: scale(0.96); }
+
+    /* 테마 전환 버튼은 어느 테마에서도 눈에 띄게 */
+    #themeBtn {
+      border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+      font-weight: 800; box-shadow: 0 2px 10px rgba(37,99,235,0.16);
+    }
+    #themeBtn:hover { border-color: var(--accent); background: var(--accent-hover); color: #ffffff; }
     .storage-note { margin: 12px auto 0; max-width: 460px; font-size: 0.78rem; color: var(--warn-text); background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 10px; padding: 8px 12px; line-height: 1.45; }
 
     /* ===== 요일 카드 ===== */
@@ -153,7 +171,7 @@
     .day-card.today { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow); }
     .day-title { font-size: 1.25rem; font-weight: 700; color: var(--day-title); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .day-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .today-chip { font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #fff; }
+    .today-chip { font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--accent-solid); color: #fff; }
     .party { display: none; font-size: 1rem; }
     .day-card.complete .party { display: inline; }
     .day-side { display: flex; align-items: center; gap: 6px; flex: none; }
@@ -195,10 +213,10 @@
     .time-chip { font-size: 0.8rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--chip-bg); color: var(--text-main); border: 1px solid var(--chip-border); }
     .badges { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     .tag-badge { font-size: 0.7rem; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: var(--badge-bg); color: var(--text-main); }
-    .important-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #e53e3e; color: #fff; }
+    .important-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #dc2626; color: #fff; }
 
     /* 지금 진행 중 */
-    .now-badge { display: none; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: var(--accent); color: #fff; }
+    .now-badge { display: none; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: var(--accent-solid); color: #fff; }
     .now-badge i { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulse 1.6s ease-in-out infinite; }
     .schedule-item.now .now-badge { display: inline-flex; }
     .schedule-item.now { box-shadow: 0 0 0 2px var(--accent); }
@@ -247,6 +265,12 @@
     .subj-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .subj-chips .chip { padding: 6px 11px; font-size: 0.8rem; }
     .subj-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; color: #fff; }
+    /* 다크 모드에서는 밝은 과목색 위에 짙은 글자를 얹어 또렷하게 */
+    :root[data-theme="dark"] .subj-badge { color: #0b1220; }
+    :root[data-theme="dark"] .important-badge { background: #fb7185; color: #3f0a14; }
+    /* 밝은 초록 체크 위의 체크표시는 짙게 */
+    :root[data-theme="dark"] .check-btn::after,
+    :root[data-theme="dark"] .habit-check::after { border-color: #0b1220; }
     .subject-summary { margin-top: 28px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
     .subject-summary h2 { font-size: 1.15rem; font-weight: 800; color: var(--h1-color); margin-bottom: 10px; }
     .ss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 6px 28px; margin-top: 4px; }
@@ -256,10 +280,10 @@
     .check-label { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 600; color: var(--del-text); cursor: pointer; }
     .check-label input { width: 16px; height: 16px; accent-color: #e53e3e; }
 
-    .btn-submit { background: var(--accent); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-    .btn-submit:hover { background: var(--accent-hover); }
-    .btn-cancel { background: #a0aec0; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-    .btn-cancel:hover { background: #718096; }
+    .btn-submit { background: var(--accent-solid); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .btn-submit:hover { background: var(--accent-solid-hover); }
+    .btn-cancel { background: var(--cancel-bg); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .btn-cancel:hover { background: var(--cancel-hover); }
     .btn-ghost { background: var(--edit-bg); color: var(--edit-text); border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .btn-ghost:hover { background: var(--edit-hover); }
 
@@ -296,7 +320,7 @@
 
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip { border: 1.5px solid var(--card-border); background: var(--form-bg); color: var(--text-main); padding: 8px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.15s; }
-    .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .chip.on { background: var(--accent-solid); border-color: var(--accent-solid); color: #fff; }
     .radio-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 0.85rem; font-weight: 600; }
     .radio-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 
@@ -353,34 +377,33 @@
        일상 기능: 앱 레이아웃 · 뷰 탭 · 일기 · 루틴 · 타이머
        ============================================================ */
     :root {
-      --pastel-pink: #ffeaf1;
-      --pastel-sky: #e6f3ff;
-      --pastel-mint: #e4f8ee;
-      --pastel-lilac: #f1eaff;
-      --dot: rgba(49, 130, 206, 0.10);
-      --nav-bg: rgba(255, 255, 255, 0.90);
-      --nav-border: #e6edf7;
-      --tab-hover: rgba(49, 130, 206, 0.08);
-      --tape: #ffd7e2;
-      --dim: #a0aec0;
-      --warm: #dd6b20;
-      --warm-soft: rgba(237, 137, 54, 0.15);
+      --pastel-pink: #ffe4ee;
+      --pastel-sky: #e0f2fe;
+      --pastel-mint: #dcfce7;
+      --pastel-lilac: #f3e8ff;
+      --dot: rgba(37, 99, 235, 0.12);
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --nav-border: #dbe3ee;
+      --tab-hover: rgba(37, 99, 235, 0.10);
+      --tape: #fda4af;
+      --dim: #64748b;
+      --warm: #c2410c;
+      --warm-soft: rgba(249, 115, 22, 0.16);
     }
     :root[data-theme="dark"] {
-      --pastel-pink: #33202a;
-      --pastel-sky: #132538;
-      --pastel-mint: #122b22;
-      --pastel-lilac: #241d3a;
-      --dot: rgba(124, 183, 245, 0.10);
-      --nav-bg: rgba(15, 19, 28, 0.90);
-      --nav-border: #2a3348;
-      --tab-hover: rgba(66, 153, 225, 0.16);
-      --tape: #58323f;
-      --dim: #7d8aa3;
-      --warm: #f6ad55;
-      --warm-soft: rgba(246, 173, 85, 0.16);
+      --pastel-pink: rgba(244, 114, 182, 0.20);
+      --pastel-sky: rgba(56, 189, 248, 0.20);
+      --pastel-mint: rgba(74, 222, 128, 0.20);
+      --pastel-lilac: rgba(167, 139, 250, 0.20);
+      --dot: rgba(148, 163, 184, 0.16);
+      --nav-bg: rgba(21, 26, 36, 0.92);
+      --nav-border: #3a4761;
+      --tab-hover: rgba(96, 165, 250, 0.20);
+      --tape: #f9a8d4;
+      --dim: #94a3b8;
+      --warm: #fbbf24;
+      --warm-soft: rgba(251, 191, 36, 0.20);
     }
-
     /* 모눈종이 배경 */
     body {
       background-image: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0);
@@ -425,7 +448,7 @@
       transition: background 0.15s, color 0.15s;
     }
     .tab:hover { background: var(--tab-hover); color: var(--accent); }
-    .tab.on { background: var(--accent); color: #fff; box-shadow: 0 6px 14px rgba(49, 130, 206, 0.26); }
+    .tab.on { background: var(--accent-solid); color: #fff; box-shadow: 0 6px 14px rgba(37, 99, 235, 0.26); }
     .tabs-bottom {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
@@ -630,10 +653,10 @@
     .timer-phase { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; color: var(--text-sub); }
     .timer-btns { display: flex; gap: 8px; align-items: center; }
     .btn-main {
-      background: var(--accent); color: #fff; border: none; padding: 11px 26px; border-radius: 14px;
-      font-weight: 800; font-size: 0.92rem; cursor: pointer; box-shadow: 0 8px 18px rgba(49, 130, 206, 0.26);
+      background: var(--accent-solid); color: #fff; border: none; padding: 11px 26px; border-radius: 14px;
+      font-weight: 800; font-size: 0.92rem; cursor: pointer; box-shadow: 0 8px 18px rgba(37, 99, 235, 0.26);
     }
-    .btn-main:hover { background: var(--accent-hover); }
+    .btn-main:hover { background: var(--accent-solid-hover); }
     .btn-main:active { transform: translateY(1px); }
     .custom-row { display: flex; gap: 6px; align-items: center; font-size: 0.8rem; color: var(--text-sub); font-weight: 700; }
     .custom-row input {
@@ -2256,7 +2279,7 @@
     function applyTheme() {
       const dark = themeMode === 'dark' || (themeMode === 'auto' && mq && mq.matches);
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-      const m = $('#themeColorMeta'); if (m) m.setAttribute('content', dark ? '#0f131c' : '#f7fafc');
+      const m = $('#themeColorMeta'); if (m) m.setAttribute('content', dark ? '#151a24' : '#f8fafc');
       $('#themeBtn').textContent = THEME_LABEL[themeMode];
     }
     function cycleTheme() {
