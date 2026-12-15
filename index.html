@@ -3082,6 +3082,15 @@
       render();
       focusById('time-' + day);
     }
+    /* 인쇄할 때는 예전처럼 7일 전체를 보여 준다 */
+    window.addEventListener('beforeprint', () => {
+      if (dayMode !== 'day') return;
+      const grid = $('#weekGrid');
+      if (!grid) return;
+      grid.classList.remove('one');
+      grid.innerHTML = DAYS.map(renderDay).join('');
+    });
+    window.addEventListener('afterprint', () => { render(); });
 
     /* ============================================================
      * 플로팅 미니 타이머 · 종료 알림
