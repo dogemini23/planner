@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
+  <!-- 안드로이드 크롬의 '강제 다크'(Auto Dark)까지 차단: 이 페이지는 라이트만 지원한다고 선언 -->
+  <meta name="color-scheme" content="only light">
   <meta name="theme-color" id="themeColorMeta" content="#f8fafc">
   <title>플래너 (Planner)</title>
   <meta name="description" content="주간 학습 스케줄 + 일기 + 루틴 + 집중 타이머를 한 화면에 담은 파스텔 플래너">
@@ -14,21 +15,23 @@
   <meta name="apple-mobile-web-app-title" content="플래너">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <script>
-    /* 첫 화면 깜빡임 방지: 저장된 테마를 가장 먼저 적용 */
+    /* 첫 화면 깜빡임 방지: 저장된 테마를 가장 먼저 적용.
+       OS(안드로이드) 다크 모드는 무시한다 — 기본은 언제나 라이트,
+       사용자가 앱 안의 테마 버튼으로 '다크'를 직접 고른 경우에만 어둡게 뜬다. */
     (function () {
-      var dark = false;
+      var m = 'light';
       try {
-        var m = localStorage.getItem('themeMode') || 'auto';
-        dark = m === 'dark' || (m === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-      } catch (e) {
-        try { dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches; } catch (e2) {}
-      }
-      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var s = localStorage.getItem('themeMode');
+        if (s === 'dark') { m = 'dark'; }
+        else if (s !== 'light') { localStorage.setItem('themeMode', 'light'); } /* 예전 'auto' 값은 라이트로 정리 */
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', m === 'dark' ? 'dark' : 'light');
     })();
   </script>
   <style>
     :root {
-      color-scheme: light;
+      /* 'only light' = OS가 다크 모드여도 브라우저가 화면을 어둡게 반전시키지 않는다 */
+      color-scheme: only light;
 
       /* 바탕은 맑은 흰색, 글자는 짙은 슬레이트로 또렷하게 */
       --bg-color: #f8fafc;
@@ -71,7 +74,7 @@
     }
 
     :root[data-theme="dark"] {
-      color-scheme: dark;
+      color-scheme: only dark;
 
       /* 탁한 남색 대신 깔끔한 다크 슬레이트, 카드는 한 단계 밝게 */
       --bg-color: #151a24;
@@ -694,7 +697,7 @@
           <h1>📓 플래너</h1>
           <p class="sub" id="todayLine"></p>
         </div>
-        <button type="button" class="pill pill-icon" data-act="theme" id="themeBtn">🌗 자동</button>
+        <button type="button" class="pill pill-icon" data-act="theme" id="themeBtn" aria-pressed="false" aria-label="다크 모드로 바꾸기" title="다크 모드로 바꾸기">☀️ 라이트</button>
       </div>
       <div class="glance" id="glance"></div>
       <nav class="tabs tabs-top" aria-label="보기 전환">
@@ -2271,25 +2274,29 @@
     /* ============================================================
      * 테마
      * ============================================================ */
-    const THEMES = ['auto', 'light', 'dark'];
-    const THEME_LABEL = { auto: '🌗 자동', light: '☀️ 라이트', dark: '🌙 다크' };
-    let themeMode = sget(KEY_THEME) || 'auto';
-    if (THEMES.indexOf(themeMode) < 0) themeMode = 'auto';
-    const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    const THEMES = ['light', 'dark'];
+    const THEME_LABEL = { light: '☀️ 라이트', dark: '🌙 다크' };
+    /* 기본은 라이트 고정. 저장값이 'auto'(예전 버전)거나 없거나 알 수 없는 값이면 라이트로 본다.
+       OS·브라우저의 다크 모드(prefers-color-scheme), 안드로이드 크롬 강제 다크는 보지 않는다. */
+    let themeMode = sget(KEY_THEME);
+    if (THEMES.indexOf(themeMode) < 0) themeMode = 'light';
+    if (sget(KEY_THEME) !== themeMode) sset(KEY_THEME, themeMode);
     function applyTheme() {
-      const dark = themeMode === 'dark' || (themeMode === 'auto' && mq && mq.matches);
+      const dark = themeMode === 'dark';
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
       const m = $('#themeColorMeta'); if (m) m.setAttribute('content', dark ? '#151a24' : '#f8fafc');
-      $('#themeBtn').textContent = THEME_LABEL[themeMode];
+      const b = $('#themeBtn');
+      if (b) {
+        b.textContent = THEME_LABEL[themeMode] || THEME_LABEL.light;
+        b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        b.setAttribute('aria-label', dark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
+        b.title = dark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기';
+      }
     }
     function cycleTheme() {
-      themeMode = THEMES[(THEMES.indexOf(themeMode) + 1) % THEMES.length];
+      themeMode = themeMode === 'dark' ? 'light' : 'dark';
       sset(KEY_THEME, themeMode);
       applyTheme();
-    }
-    if (mq) {
-      const h = () => { if (themeMode === 'auto') applyTheme(); };
-      if (mq.addEventListener) mq.addEventListener('change', h); else if (mq.addListener) mq.addListener(h);
     }
 
     /* ============================================================
