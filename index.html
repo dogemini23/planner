@@ -744,6 +744,13 @@
     .sched-bar .ddays { justify-content: flex-start; margin-top: 0; gap: 5px; }
     .sched-bar .dday-chip { font-size: 0.74rem; padding: 4px 9px; }
     .week-grid.one { grid-template-columns: minmax(0, 760px); justify-content: center; }
+    @media (min-width: 760px) {
+      .day-switch { flex: 0 0 auto; }
+      .wd { flex: 0 0 auto; padding: 7px 20px; }
+      .view-toggle { margin-left: auto; }
+      .wp-row .wp-track { flex: 0 1 420px; }
+      .wp-row .qa-btn { margin-left: auto; }
+    }
 
     /* ===== 플로팅 미니 타이머 ===== */
     .mini-timer {
